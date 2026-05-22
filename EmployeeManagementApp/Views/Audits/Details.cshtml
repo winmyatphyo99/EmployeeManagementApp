@@ -1,0 +1,64 @@
+﻿@model EmployeeManagementApp.Models.Audit
+
+@{
+    ViewData["Title"] = "Audit Details";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-history me-2"></i> Audit Details
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <tbody>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold" style="width: 20%;">User ID</th>
+                        <td style="width: 30%;">@Html.DisplayFor(model => model.UserId)</td>
+                        <th class="bg-light text-muted small fw-bold" style="width: 20%;">Audit Type</th>
+                        <td style="width: 30%;">@Html.DisplayFor(model => model.AuditType)</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Table Name</th>
+                        <td class="fw-bold text-primary">@Html.DisplayFor(model => model.TableName)</td>
+                        <th class="bg-light text-muted small fw-bold">Date Time</th>
+                        <td>@Model.DateTime.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Primary Keys</th>
+                        <td colspan="3">@Html.DisplayFor(model => model.PrimaryKeys)</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Affected Columns</th>
+                        <td colspan="3">@Html.DisplayFor(model => model.AffectedColumns)</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Old Values</th>
+                        <td colspan="3" class="small text-monospace bg-light">
+                            @Html.DisplayFor(model => model.OldValues)
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">New Values</th>
+                        <td colspan="3" class="small text-monospace bg-light">
+                            @Html.DisplayFor(model => model.NewValues)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="text-muted mt-4" />
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                Back to List
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                Edit Audit
+            </a>
+        </div>
+    </div>
+</div>

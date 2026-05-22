@@ -1,0 +1,61 @@
+﻿@model EmployeeManagementApp.Models.LeaveType
+
+@{
+    ViewData["Title"] = "Create Leave Type";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-plus-circle me-2"></i> Add New Leave Type
+        </h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Code" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Code" class="form-control" placeholder="e.g. SL" />
+                        <span asp-validation-for="Code" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="e.g. Sick Leave" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Days" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Days" type="number" class="form-control" placeholder="0" />
+                        <span asp-validation-for="Days" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted mt-4" />
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                    Back to List
+                </a>
+                <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                    <i class="fa fa-save me-1"></i> Save Leave Type
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

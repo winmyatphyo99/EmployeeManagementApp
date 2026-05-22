@@ -1,0 +1,87 @@
+﻿@model EmployeeManagementApp.Models.Client
+
+@{
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-user-plus me-2"></i> Register New Client
+        </h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Code" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Code" class="form-control" placeholder="e.g. CLT-001" />
+                        <span asp-validation-for="Code" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Full Company Name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="client@example.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="PhoneNumber" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="PhoneNumber" class="form-control" placeholder="+1..." />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Address" class="form-label text-muted small fw-bold"></label>
+                        <input asp-for="Address" class="form-control" placeholder="Office Address" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="StatusId" class="form-label text-muted small fw-bold">Client Status</label>
+                        <select asp-for="StatusId" class="form-select select2" asp-items="ViewBag.StatusList">
+                            <option value="">-- Select Status --</option>
+                        </select>
+                        <span asp-validation-for="StatusId" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted mt-4" />
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                    Back to List
+                </a>
+                <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                    <i class="fa fa-save me-1"></i> Create Client
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

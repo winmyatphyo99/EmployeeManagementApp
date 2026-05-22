@@ -1,0 +1,64 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.LeaveApplication>
+
+@{
+	ViewData["Title"] = "Approved Leave Applications";
+}
+
+
+<div class="card">
+	<div class="card-header">
+		<h3 class="card-title">Approve Leave Application Lists</h3>
+	</div>
+	<div class="card-body">
+		<table id="example1" class="table table-bordered table-striped">
+			<thead>
+				<tr>
+					<th>Employee</th>
+					<th>No Of Days</th>
+					<th>Start Date</th>
+					<th>End Date</th>
+					<th>Duration</th>
+					<th>Leave Type</th>
+					<th>Attachment</th>
+					<th>Status</th>
+					<th>Actions</th>
+
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>@(item.Employee?.FullName ?? "N/A")</td>
+						<td>@item.NoOfDays</td>
+						<td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+						<td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+						<td>@(item.Duration?.Description ?? "N/A")</td>
+						<td>@(item.LeaveType?.Name ?? "N/A")</td>
+						<td style="background-color:steelblue">@(item.Status?.Description ?? "N/A")</td>
+						<td>@(item.Attachment ?? "N/A")</td>
+
+						<td>
+							<div class="input-group input-group-lg">
+								<div class="input-group-prepend">
+									<button type="button" class="btn btn-warning dropdown-toggle" data-toggle="dropdown">
+										Action
+									</button>
+									<ul class="dropdown-menu">
+										<li><hr class="dropdown-divider"></li>
+										<li>
+											<a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+												Details
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</td>
+
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

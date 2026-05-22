@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<ApplicationUser>
+
+@{
+    ViewData["Title"] = "System Access Management";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-user-plus me-1"></i> Add New User
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fas fa-users-cog me-2"></i> Authorized System Users</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive" style="overflow: visible !important;">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">User Identity</th>
+                        <th class="text-muted small fw-bold">Identification</th>
+                        <th class="text-muted small fw-bold text-center">System Role</th>
+                        <th class="text-muted small fw-bold">Contact Info</th>
+                        <th class="text-muted small fw-bold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle me-2 bg-info-light text-info fw-bold">
+                                        @item.FullName.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-primary">@item.FullName</div>
+                                        <div class="small text-muted">User ID: @item.Id.ToString().Substring(0, 8)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge border text-dark fw-normal">
+                                    ID: @item.NationalId
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge @(item.Role?.Name == "Admin" ? "bg-danger" : "bg-success") px-3 text-white">
+                                    @item.Role?.Name
+                                </span>
+                            </td>
+                            <td>
+                                <div class="small"><i class="fa fa-envelope text-muted me-1"></i> @item.Email</div>
+                                <div class="small text-muted"><i class="fa fa-phone text-muted me-1"></i> @item.PhoneNumber</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown">
+                                    @* Changed to data-toggle for Bootstrap 4 compatibility *@
+                                    <button class="btn btn-light btn-sm shadow-sm border dropdown-toggle" 
+                                            type="button" 
+                                            data-toggle="dropdown" 
+                                            aria-haspopup="true" 
+                                            aria-expanded="false">
+                                        <i class="fa fa-cog me-1"></i> Manage
+                                    </button>
+                                    <div class="dropdown-menu shadow border-0 dropdown-menu-right">
+                                        <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="fa fa-edit text-primary me-2"></i> Edit User
+                                        </a>
+                                        <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                            <i class="fa fa-eye text-info me-2"></i> View Profile
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id">
+                                            <i class="fa fa-trash me-2"></i> Remove Access
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Profile Circle Avatar */
+    .avatar-circle {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .bg-info-light { background-color: #e1f5fe; }
+
+    /* Modern Table Styling */
+    .table thead th {
+        border-bottom: none !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 11px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+
+    /* Dropdown UI */
+    .dropdown-menu {
+        border-radius: 8px;
+        padding: 10px;
+        z-index: 9999 !important; /* Ensure it floats above the table */
+    }
+
+    .dropdown-item {
+        border-radius: 4px;
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    /* FIX: Prevent clipping in responsive table */
+    .table-responsive {
+        overflow: visible !important;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Re-initialize dropdowns specifically for the table rows
+            $('.dropdown-toggle').dropdown();
+        });
+    </script>
+}

@@ -1,0 +1,187 @@
+﻿using EmployeeManagement.Services;
+using EmployeeManagementApp.Data;
+using EmployeeManagementApp.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+
+namespace EmployeeManagementApp.Controllers
+{
+    public class SystemCodesController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public SystemCodesController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // GET: SystemCodes
+        public async Task<IActionResult> Index()
+        {
+            var systemcodes = await _context.SystemCodes
+                .Include(x=>x.CreatedBy)
+                .ToListAsync();
+            return View(systemcodes);
+        }
+
+        public async Task<IActionResult> SystemCodeDetail(int? id)
+        {
+            var systemcodes = await _context.SystemCodeDetails
+                .Include(x => x.SystemCode)
+                .Include(x => x.CreatedBy)
+                .Where(x=>x.SystemCodeId == id)
+                .ToListAsync();
+            return View(systemcodes);
+        }
+
+        // GET: SystemCodes/Details/5
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var systemCode = await _context.SystemCodes
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (systemCode == null)
+            {
+                return NotFound();
+            }
+
+            return View(systemCode);
+        }
+
+        // GET: SystemCodes/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: SystemCodes/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(SystemCode systemCode)
+        {
+            try {
+                var userid = User.GetUserId();
+                systemCode.CreatedOn = DateTime.Now;
+                systemCode.CreatedById = userid;
+                _context.Add(systemCode);
+                await _context.SaveChangesAsync(userid);
+                TempData["Message"] = "System Code Created Successfully";
+                return RedirectToAction(nameof(Index));
+
+
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error creating System Code " + ex.Message;
+                return View(systemCode);
+
+            }
+                
+           
+                
+        }
+
+        // GET: SystemCodes/Edit/5
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var systemCode = await _context.SystemCodes.FindAsync(id);
+            if (systemCode == null)
+            {
+                return NotFound();
+            }
+            return View(systemCode);
+        }
+
+        // POST: SystemCodes/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, SystemCode systemCode)
+        {
+            if (id != systemCode.Id)
+            {
+                return NotFound();
+            }
+            ModelState.Remove("CreatedBy");
+            ModelState.Remove("ModifiedBy");
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var userid = User.GetUserId();
+                    systemCode.ModifiedById = userid;
+                    systemCode.ModifiedOn = DateTime.Now;
+                    _context.Update(systemCode);
+                    await _context.SaveChangesAsync(userid);
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!SystemCodeExists(systemCode.Id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                return RedirectToAction(nameof(Index));
+            }
+            return View(systemCode);
+        }
+
+        // GET: SystemCodes/Delete/5
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var systemCode = await _context.SystemCodes
+                .Include(x => x.CreatedBy)
+                .Include(x => x.ModifiedBy)     
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (systemCode == null)
+            {
+                return NotFound();
+            }
+
+            return View(systemCode);
+        }
+
+        // POST: SystemCodes/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var systemCode = await _context.SystemCodes.FindAsync(id);
+            if (systemCode != null)
+            {
+                _context.SystemCodes.Remove(systemCode);
+            }
+            var userid = User.GetUserId();
+            TempData["Message"] = "System Code Deleted Successfully";
+            await _context.SaveChangesAsync(userid);
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool SystemCodeExists(int id)
+        {
+            return _context.SystemCodes.Any(e => e.Id == id);
+        }
+    }
+}

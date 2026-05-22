@@ -1,0 +1,100 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.ApprovalEntry>
+
+@{
+	ViewData["Title"] = "Approval Entries";
+}
+
+<div class="card">
+	<div class="card-header">
+		<h3 class="card-title">Approval Entries List</h3>
+	</div>
+
+	<div class="card-body">
+		<table id="example1" class="table table-bordered table-striped">
+			<thead>
+				<tr>
+					<th>Record Id</th>
+					<th>Document Type</th>
+					<th>Sequence No</th>
+					<th>Approver</th>
+					<th>Status</th>
+					<th>Date Sent</th>
+					<th>Last Modified By</th>
+					<th>Comments</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				@if (Model != null && Model.Any())
+				{
+					foreach (var item in Model)
+					{
+						<tr>
+							<td>@item.RecordId</td>
+
+							<td>@(item.DocumentType?.Description ?? "-")</td>
+
+							<td>@item.SequenceNo</td>
+
+							<td>@(item.Approver?.FullName ?? "-")</td>
+
+							<td>
+								@(item.Status != null
+														? item.Status.ToString()
+														: "-")
+							</td>
+
+							<td>
+								@(item.DateSentForApproval != default
+														? item.DateSentForApproval.ToString("yyyy-MM-dd HH:mm")
+														: "-")
+							</td>
+
+							<td>@(item.LastModifiedBy?.FullName ?? "-")</td>
+
+							<td>
+								@(string.IsNullOrWhiteSpace(item.Comments) ? "-" : item.Comments)
+							</td>
+
+							<td class="text-nowrap">
+								<a asp-action="Details"
+								   asp-route-id="@item.Id"
+								   class="btn btn-warning btn-sm">
+									<i class="fa fa-eye"></i>
+								</a>
+
+								<a asp-action="Details"
+								   asp-route-id="@item.RecordId"
+								   asp-controller="@item.ControllerName"
+								   class="btn btn-secondary btn-sm">
+									<i class="fa fa-folder"></i>
+								</a>
+
+								<a asp-action="Approve"
+								   asp-route-id="@item.Id"
+								   class="btn btn-primary btn-sm">
+									<i class="fa fa-check"></i>
+								</a>
+
+								<a asp-action="Reject"
+								   asp-route-id="@item.Id"
+								   class="btn btn-danger btn-sm">
+									<i class="fa fa-times"></i>
+								</a>
+							</td>
+						</tr>
+					}
+				}
+				else
+				{
+					<tr>
+						<td colspan="9" class="text-center text-muted">
+							No approval entries found.
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

@@ -1,0 +1,83 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.WorkFlowUserGroup>
+
+@{
+	ViewData["Title"] = "Work Flows User Groups";
+}
+
+<p>
+	<a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Add New WorkFlow User Group</a>
+</p>
+
+<div class="card">
+	<div class="card-header">
+		<h3 class="card-title">Work Flows User Group Lists</h3>
+	</div>
+	<div class="card-body">
+		<table id="example1" class="table table-bordered table-striped">
+			<thead>
+				<tr>
+					<th>
+						@Html.DisplayNameFor(model => model.Code)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.DocumentTypeId)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.DepartmentId)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.Description)
+					</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>
+							@Html.DisplayFor(modelItem => item.Code)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.DocumentType.Description)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.Department.Name)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.Description)
+						</td>
+						<td>
+							<div class="input-group input-group-lg">
+								<div class="input-group-prepend">
+									<button type="button" class="btn btn-warning dropdown-toggle" data-toggle="dropdown">
+										Action
+									</button>
+									<ul class="dropdown-menu">
+										<li class="dropdown-item">
+											<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary"><i class="fa fa-edit"></i>Edit</a>
+										</li>
+										<li><hr class="dropdown-divider"></li>
+										<li>
+											<a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id"><i class="fa fa-eye"></i>View</a>
+										</li>
+
+										<li><hr class="dropdown-divider"></li>
+										<li>
+											<a class="dropdown-item btn btn-secondary" asp-action="Index" asp-route-id="@item.Id" asp-controller="WorkFlowUserGroupMembers"><i class="fa fa-lock"></i>Assign Approver</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</td>
+					</tr>
+				}
+			</tbody>
+
+		</table>
+	</div>
+
+</div>
+
+
+

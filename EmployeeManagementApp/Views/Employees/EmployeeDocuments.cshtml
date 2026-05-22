@@ -1,0 +1,137 @@
+﻿@model EmployeeManagementApp.ViewModels.EmployeeViewModel
+
+@{
+    ViewData["Title"] = "Employee Documents";
+}
+
+<div class="container-fluid pt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header p-2 bg-white">
+                    <ul class="nav nav-pills custom-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-action="Details" asp-route-id="@Model.Id">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" asp-action="EmployeeDocuments" asp-route-id="@Model.Id">Documents</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Next Of Kin</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    @* Header Section with Add Button *@
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5 class="mb-0 fw-bold text-dark">Document Manager</h5>
+                            <small class="text-muted">Manage and review all uploaded employee files</small>
+                        </div>
+                        <a asp-action="AddEmployeeDocument" asp-route-id="@Model.Id" class="btn btn-info btn-sm text-white shadow-sm px-3">
+                            <i class="fa fa-plus me-1"></i> Add New Attachment
+                        </a>
+                    </div>
+
+                    <div class="table-responsive" style="overflow: visible !important;">
+                        <table id="example1" class="table table-hover table-bordered align-middle">
+                            <thead class="bg-light">
+                                <tr class="small text-uppercase text-muted">
+                                    <th style="letter-spacing: 0.05em;">Category</th>
+                                    <th style="letter-spacing: 0.05em;">File Type</th>
+                                    <th style="letter-spacing: 0.05em;">Document Name</th>
+                                    <th width="120px" class="text-center" style="letter-spacing: 0.05em;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.EmployeeDocuments != null && Model.EmployeeDocuments.Any())
+                                {
+                                    @foreach (var item in Model.EmployeeDocuments)
+                                    {
+                                        <tr>
+                                            <td class="fw-semibold">@(item.DocumentType?.Description ?? "N/A")</td>
+                                            <td><span class="badge bg-light border text-dark px-2 py-1">@item.FileType</span></td>
+                                            <td>@item.DocumentName</td>
+                                            <td class="text-center">
+                                                <div class="dropdown">
+                                                    <button class="btn btn-warning btn-sm dropdown-toggle shadow-sm" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Manage
+                                                    </button>
+                                                    <div class="dropdown-menu shadow border-0 dropdown-menu-right">
+                                                        <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                                            <i class="fa fa-eye me-2 text-info"></i> View Details
+                                                        </a>
+                                                        @* Add additional actions here if needed, like Download or Delete *@
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-5">
+                                            <div class="text-muted">
+                                                <i class="fa fa-folder-open fa-3x mb-3 opacity-25"></i>
+                                                <p class="mb-0">No documents uploaded yet.</p>
+                                                <small>Click the "Add New Attachment" button to upload a file.</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-tabs .nav-link {
+        color: #6c757d;
+        font-weight: 600;
+        border-radius: 20px;
+        margin-right: 5px;
+        padding: 8px 20px;
+        font-size: 13px;
+        transition: all 0.3s ease;
+    }
+
+        .custom-tabs .nav-link.active {
+            background-color: #00c0ef !important;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(0, 192, 239, 0.3);
+        }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    .btn-info {
+        background-color: #00c0ef;
+        border-color: #00c0ef;
+    }
+
+        .btn-info:hover {
+            background-color: #00a7d0;
+            border-color: #00a7d0;
+        }
+
+    .table thead th {
+        border-top: none;
+        font-weight: 700;
+        font-size: 11px;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Ensure dropdowns work correctly with Bootstrap
+            $('.dropdown-toggle').dropdown();
+        });
+    </script>
+}

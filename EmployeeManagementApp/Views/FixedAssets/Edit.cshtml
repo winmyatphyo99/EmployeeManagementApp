@@ -1,0 +1,147 @@
+﻿@model EmployeeManagementApp.Models.FixedAsset
+
+@{
+    ViewData["Title"] = "Edit Fixed Asset";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-edit me-2"></i> Update Asset: <span class="text-dark">@Model.AssetNo</span>
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Hidden fields -->
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedById" />
+            <input type="hidden" asp-for="CreatedOn" />
+            <input type="hidden" asp-for="Photo" />
+
+            <div class="row">
+
+                <!-- GENERAL -->
+                <div class="col-md-12 mb-2">
+                    <h6 class="text-primary border-bottom pb-2 fw-bold">General Information</h6>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="AssetNo" class="form-label text-muted small fw-bold"></label>
+                    <input asp-for="AssetNo" class="form-control bg-light" readonly />
+                    <span asp-validation-for="AssetNo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-8">
+                    <label asp-for="Description" class="form-label text-muted small fw-bold"></label>
+                    <input asp-for="Description" class="form-control" />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold">Asset Category</label>
+                    <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="SerialNo" class="form-label text-muted small fw-bold"></label>
+                    <input asp-for="SerialNo" class="form-control" />
+                    <span asp-validation-for="SerialNo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Model" class="form-label text-muted small fw-bold"></label>
+                    <input asp-for="Model" class="form-control" />
+                    <span asp-validation-for="Model" class="text-danger"></span>
+                </div>
+
+                <!-- PURCHASE -->
+                <div class="col-md-12 mt-3 mb-2">
+                    <h6 class="text-primary border-bottom pb-2 fw-bold">Purchase Details</h6>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="PurchaseDate" class="form-label text-muted small fw-bold"></label>
+                    <input asp-for="PurchaseDate" type="date" class="form-control" />
+                    <span asp-validation-for="PurchaseDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="PurchasePrice" class="form-label text-muted small fw-bold"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="PurchasePrice" type="number" step="0.01" class="form-control" />
+                    </div>
+                    <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold">Update Photo</label>
+
+                    <input class="form-control" type="file"
+                           accept=".png,.jpg,.jpeg,.jfif"
+                           id="assetphoto"
+                           name="assetphoto" />
+
+                    @if (!string.IsNullOrEmpty(Model.Photo))
+                    {
+                        <div class="mt-2 small text-muted">
+                            <i class="fa fa-paperclip me-1"></i> Current: @Model.Photo
+                        </div>
+                    }
+                </div>
+
+                <!-- MANAGEMENT -->
+                <div class="col-md-12 mt-3 mb-2">
+                    <h6 class="text-primary border-bottom pb-2 fw-bold">Management</h6>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ResponsibleEmployeeId" class="form-label text-muted small fw-bold"></label>
+                    <select asp-for="ResponsibleEmployeeId"
+                            class="form-control"
+                            asp-items="ViewBag.ResponsibleEmployeeId">
+                        <option value="">-- Assign Employee --</option>
+                    </select>
+                    <span asp-validation-for="ResponsibleEmployeeId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-muted small fw-bold">Asset Status</label>
+                    <input type="text" class="form-control" value="Active (Auto Assigned)" disabled />
+                    <input type="hidden" asp-for="StatusId" />
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="Notes" class="form-label text-muted small fw-bold"></label>
+                    <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <hr class="text-muted mt-4" />
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-warning px-4 fw-bold">
+                    Back to List
+                </a>
+
+                <button type="submit" class="btn btn-primary px-4 fw-bold">
+                    <i class="fa fa-save me-1"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

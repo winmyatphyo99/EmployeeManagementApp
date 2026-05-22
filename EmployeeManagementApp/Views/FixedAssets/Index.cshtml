@@ -1,0 +1,115 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.FixedAsset>
+
+@{
+    ViewData["Title"] = "Fixed Assets";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Register New Asset
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fa fa-boxes me-2"></i> Fixed Asset Register</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">Asset Info</th>
+                        <th class="text-muted small fw-bold">Category & Model</th>
+                        <th class="text-muted small fw-bold">Responsible Person</th>
+                        <th class="text-muted small fw-bold">Purchase Details</th>
+                        <th class="text-muted small fw-bold text-center">Status</th>
+                        <th class="text-muted small fw-bold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    @if (!string.IsNullOrEmpty(item.Photo))
+                                    {
+                                        <img src="~/uploads/assets/@item.Photo" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-light rounded me-2 text-center" style="width: 40px; height: 40px; line-height: 40px;">
+                                            <i class="fa fa-image text-muted"></i>
+                                        </div>
+                                    }
+                                    <div>
+                                        <div class="fw-bold text-primary">@item.AssetNo</div>
+                                        <div class="small text-muted">@item.Description</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="small">
+                                <div><strong>Cat:</strong> @item.Category?.Description</div>
+                                <div><strong>SN:</strong> @item.SerialNo</div>
+                                <div><strong>Mod:</strong> @item.Model</div>
+                            </td>
+                            <td>
+                                <div class="small">@item.ResponsibleEmployee?.FullName</div>
+                            </td>
+                            <td class="small">
+                                @if (item.PurchaseDate.HasValue)
+                                {
+                                    <div><i class="fa fa-calendar-alt me-1 text-muted"></i> @item.PurchaseDate.Value.ToString("dd-MMM-yyyy")</div>
+                                }
+                                else
+                                {
+                                    <div><i class="fa fa-calendar-alt me-1 text-muted"></i> N/A</div>
+                                }
+
+                                @if (item.PurchasePrice.HasValue)
+                                {
+                                    <div class="fw-bold text-success">@item.PurchasePrice.Value.ToString("N2")</div>
+                                }
+                                else
+                                {
+                                    <div class="fw-bold text-success">0.00</div>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info-light text-info border-info px-3">
+                                    @(item.Status?.Description ?? "Active")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm" title="View">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm" title="Delete">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-info-light {
+        background-color: #e1f5fe;
+        color: #01579b;
+        border: 1px solid #b3e5fc;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+</style>

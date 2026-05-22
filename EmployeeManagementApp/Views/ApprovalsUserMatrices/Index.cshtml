@@ -1,0 +1,77 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.ApprovalsUserMatrix>
+
+@{
+    ViewData["Title"] = "Approvals User Matrix";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Add New Matrix
+    </a>
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-header bg-white">
+        <h4 class="mb-0 text-dark">Approvals User Matrix</h4>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">@Html.DisplayNameFor(model => model.User)</th>
+                        <th class="text-muted small fw-bold">Document Type</th>
+                        <th class="text-muted small fw-bold">Workflow Group</th>
+                        <th class="text-muted small fw-bold text-center">@Html.DisplayNameFor(model => model.Active)</th>
+                        <th class="text-muted small fw-bold">Created By</th>
+                        <th class="text-muted small fw-bold">Created On</th>
+                        <th class="text-muted small fw-bold text-center" style="width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-bold text-primary">@Html.DisplayFor(modelItem => item.User.FullName)</span>
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.DocumentType.Description)</td>
+                            <td>@Html.DisplayFor(modelItem => item.WorkFlowUserGroup.Description)</td>
+                            <td class="text-center">
+                                @if (item.Active)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedBy.FullName)</td>
+                            <td>@item.CreatedOn.ToString("M/d/yyyy h:mm tt")</td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Actions
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right shadow border-0">
+                                        <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="fa fa-edit text-warning me-2"></i> Edit
+                                        </a>
+                                        <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                            <i class="fa fa-eye text-info me-2"></i> Details
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id">
+                                            <i class="fa fa-trash me-2"></i> Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

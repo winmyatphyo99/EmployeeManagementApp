@@ -1,0 +1,168 @@
+﻿@model EmployeeManagementApp.ViewModels.ProfileViewModel
+@* @model EmployeesManagement.ViewModels.ProfileViewModel *@
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+    .tree ul {
+        list-style: none;
+        padding-left: 20px;
+    }
+
+    .tree label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .folder-icon {
+        color: #f4b400;
+    }
+
+    .child-item {
+        margin-left: 20px;
+    }
+</style>
+
+<div class="card mt-3">
+    <div class="card-body">
+
+        <form asp-action="UserGroupRights" class="form-horizontal">
+
+            <!-- Role -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="RoleId"></label>
+                    <select asp-for="RoleId" class="form-select" asp-items="ViewBag.RoleId"></select>
+                </div>
+            </div>
+
+            <!-- TREE -->
+            <div class="tree">
+
+                <ul>
+
+                    <li>
+                        <label>
+                            <input type="checkbox" class="grandparent" />
+                            <i class="fa-solid fa-folder-open folder-icon"></i>
+                            All Modules
+                        </label>
+
+                        <ul>
+
+                            @foreach (var item in Model.Profiles)
+                            {
+                                <li>
+
+                                    <label class="toggle">
+                                        <input type="checkbox"
+                                               class="parent"
+                                               value="@item.Id"
+                                               name="Ids[]"
+                                        @(Model.RolesRightsIds.Contains(item.Id) ? "checked" : "") />
+
+                                        <i class="fa-solid fa-folder folder-icon"></i>
+                                        @item.Name
+                                    </label>
+
+                                    <ul class="child-list">
+
+                                        @foreach (var child in item.Children.OrderBy(c => c.Order))
+                                        {
+                                            <li>
+
+                                                @if (child.Children.Any())
+                                                {
+                                                    <label class="toggle">
+                                                        <input type="checkbox"
+                                                               class="parent"
+                                                               value="@child.Id"
+                                                               name="Ids[]"
+                                                               @(Model.RolesRightsIds.Contains(child.Id) ? "checked" : "") />
+
+                                                        <i class="fa-solid fa-folder folder-icon"></i>
+                                                        @child.Name
+                                                    </label>
+
+                                                    <ul class="child-list">
+                                                        @foreach (var childInner in child.Children.OrderBy(c => c.Order))
+                                                        {
+                                                            <li class="child-item">
+                                                                <label>
+                                                                    <input type="checkbox"
+                                                                           class="child"
+                                                                           value="@childInner.Id"
+                                                                           name="Ids[]"
+                                                                           @(Model.RolesRightsIds.Contains(childInner.Id) ? "checked" : "") />
+                                                                    <i class="fa-solid fa-file"></i>
+                                                                    @childInner.Name
+                                                                </label>
+
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                }
+                                                else
+                                                {
+                                                    <label class="child-item">
+                                                        <input type="checkbox"
+                                                               class="child"
+                                                               value="@child.Id"
+                                                               name="Ids[]"
+                                                               @(Model.RolesRightsIds.Contains(child.Id) ? "checked" : "") />
+
+                                                        <i class="fa-solid fa-file"></i>
+                                                        @child.Name
+                                                    </label>
+                                                }
+
+                                            </li>
+                                        }
+
+                                    </ul>
+
+                                </li>
+                            }
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="form-group p-l-5">
+                <div class="col-md-12 mt-3">
+                    <a asp-action="Index" class="btn btn-warning float-start"> <i class="bi bi-skip-backward-fill"></i> Back to List</a>
+                    <button type="submit" class="btn btn-primary float-end"><i class="bi bi-save"></i> Assign Rights </button>
+
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+
+
+    <script>
+        $(document).ready(function () {
+
+            // Initialize tree
+            $("#treeData").hummingbird();
+
+            // Expand all nodes (optional)
+            $("#treeData").hummingbird("expandAll");
+
+            // Parent -> Children check
+            $(document).on('change', 'input[type="checkbox"]', function () {
+                $(this).closest('li').find('input[type="checkbox"]').prop('checked', this.checked);
+            });
+
+        });
+    </script>
+}

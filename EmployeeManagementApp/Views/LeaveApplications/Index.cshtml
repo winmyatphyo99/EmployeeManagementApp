@@ -1,0 +1,144 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.LeaveApplication>
+
+@{
+    ViewData["Title"] = "Leave Applications";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Add New Leave Application
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fa fa-list me-2"></i> Leave Application Lists</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">Employee</th>
+                        <th class="text-muted small fw-bold text-center">Days</th>
+                        <th class="text-muted small fw-bold">Start Date</th>
+                        <th class="text-muted small fw-bold">End Date</th>
+                        <th class="text-muted small fw-bold">Duration</th>
+                        <th class="text-muted small fw-bold">Leave Type</th>
+                        <th class="text-muted small fw-bold">CreatedById</th>
+                        <th class="text-muted small fw-bold">Created On</th>
+                        <th class="text-muted small fw-bold text-center">Status</th>
+                        <th class="text-muted small fw-bold text-center" style="min-width: 100px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-bold text-primary">@(item.Employee?.FullName ?? "N/A")</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-light border text-dark">@item.NoOfDays</span>
+                            </td>
+                            <td class="small">@item.StartDate.ToString("dd MMM yyyy")</td>
+                            <td class="small">@item.EndDate.ToString("dd MMM yyyy")</td>
+                            <td class="small">@(item.Duration?.Description ?? "N/A")</td>
+                            <td>
+                                <span class="badge bg-info-light text-info border-info">@(item.LeaveType?.Name ?? "N/A")</span>
+                            </td>
+                            <td class="small">@(item.CreatedOn)</td>
+                            <td class="small">@(item.CreatedBy.FullName)</td>
+                            <td>
+                                @if(item.Status.Code == "Approved")
+                                {
+                                    <span class="badge rounded-pill bg-warning">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+
+                                }
+                                else if(item.Status.Code == "Rejected")
+                                {
+
+                                    <span class="badge rounded-pill bg-danger">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill bg-success">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+                                }
+                                @* <span class="badge bg-info-light text-success border-info px-3 py-2">
+                                    <i class="fa fa-circle me-1" style="font-size: 8px; vertical-align: middle;"></i>
+                                    @(item.Status?.Description ?? "Pending")
+                                </span> *@
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Actions
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right shadow border-0">
+                                        <a class="dropdown-item text-info" asp-action="Details" asp-route-id="@item.Id">
+                                            <i class="fa fa-eye me-2"></i> View Details
+                                        </a>
+                                        <a class="dropdown-item text-warning" asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="fa fa-edit me-2"></i> Edit
+                                        </a>
+
+                                        @if (item.Status.Code == "AwaitingApproval")
+                                        {
+                                            <div class="dropdown-divider"></div>
+
+                                            <a class="dropdown-item text-success" asp-action="ApproveLeave" asp-route-id="@item.Id">
+                                                <i class="fa fa-check-circle me-2"></i> Approve Leave
+                                            </a>
+
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item text-danger" asp-action="RejectLeave" asp-route-id="@item.Id">
+                                                <i class="fa fa-times-circle me-2"></i> Reject Leave
+                                            </a>
+                                            
+                                        }
+
+                                        
+
+                                        <div class="dropdown-divider"></div>
+
+                                        <a class="dropdown-item text-muted small" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Are you sure?')">
+                                            <i class="fa fa-trash me-2"></i> Delete Record
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom style for specific badge types */
+    .bg-info-light {
+        background-color: #e1f5fe;
+        color: #01579b;
+        border: 1px solid #b3e5fc;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+
+    .dropdown-item {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+
+        .dropdown-item i {
+            width: 20px;
+        }
+</style>

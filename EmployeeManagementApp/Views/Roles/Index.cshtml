@@ -1,0 +1,134 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+
+@{
+    ViewData["Title"] = "System Role Management";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-shield-alt me-1"></i> Define New Role
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fas fa-user-tag me-2"></i> Access Control Roles</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive" style="overflow: visible !important;">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold" style="width: 30%;">Internal Role ID</th>
+                        <th class="text-muted small fw-bold">Role Designation</th>
+                        <th class="text-muted small fw-bold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <code class="small text-muted">@item.Id</code>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="role-icon-box me-3 bg-light text-primary">
+                                        <i class="fa fa-user-shield"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark" style="font-size: 1.1rem;">@item.Name</span>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown">
+                                    @* Standard Bootstrap 4 data-toggle for AdminLTE *@
+                                    <button class="btn btn-light btn-sm shadow-sm border dropdown-toggle"
+                                            type="button"
+                                            data-toggle="dropdown"
+                                            aria-haspopup="true"
+                                            aria-expanded="false">
+                                        <i class="fa fa-cog me-1"></i> Manage
+                                    </button>
+                                    <div class="dropdown-menu shadow border-0 dropdown-menu-right">
+                                        <a class="dropdown-item py-2" asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="fa fa-edit text-primary me-2"></i> Rename Role
+                                        </a>
+                                        <a class="dropdown-item py-2" asp-action="Details" asp-route-id="@item.Id">
+                                            <i class="fa fa-eye text-info me-2"></i> Role Details
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item py-2 fw-bold text-secondary"
+                                           asp-action="UserRights"
+                                           asp-route-id="@item.Id"
+                                           asp-controller="Profiles">
+                                            <i class="fa fa-lock text-warning me-2"></i> Permissions / Rights
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Security Icon Box */
+    .role-icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e9ecef;
+    }
+
+    /* Table Typography */
+    .table thead th {
+        border-bottom: none !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 11px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+
+    /* Dropdown UI */
+    .dropdown-menu {
+        border-radius: 8px;
+        padding: 8px;
+        min-width: 200px;
+        z-index: 9999 !important;
+    }
+
+    .dropdown-item {
+        border-radius: 4px;
+        transition: all 0.2s;
+        font-size: 13.5px;
+    }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            padding-left: 20px;
+        }
+
+    /* Responsive Clipping Fix */
+    .table-responsive {
+        overflow: visible !important;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Re-initialize the dropdowns for AdminLTE/Bootstrap 4
+            $('.dropdown-toggle').dropdown();
+        });
+    </script>
+}

@@ -1,0 +1,84 @@
+﻿@model EmployeeManagementApp.Models.City
+
+@{
+    ViewData["Title"] = "City Details";
+}
+
+<div class="container mt-4">
+
+    <!-- Top Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">@Model.Name</h2>
+            <small class="text-muted">City Information Overview</small>
+        </div>
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id"
+               class="btn btn-warning me-2 px-3">
+                ✏ Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary px-3">
+                ← Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <!-- Info Grid -->
+            <div class="row g-4">
+
+                <!-- Code -->
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 h-100">
+                        <small class="text-muted">City Code</small>
+                        <div class="fw-bold fs-5 mt-1">
+                            @Model.Code
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Name -->
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 h-100">
+                        <small class="text-muted">City Name</small>
+                        <div class="fw-bold fs-5 mt-1">
+                            @Model.Name
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Country -->
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 h-100">
+                        <small class="text-muted">Country</small>
+                        <div class="mt-2">
+                            <span class="badge bg-primary fs-6 px-3 py-2">
+                                @Model.Country?.Name
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Divider -->
+            <hr class="my-4" />
+
+            <!-- Extra Section (optional future data) -->
+            <div>
+                <h6 class="text-muted mb-3">Additional Info</h6>
+                <p class="text-muted mb-0">
+                    You can add more metadata here like created date, updated by, etc.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>

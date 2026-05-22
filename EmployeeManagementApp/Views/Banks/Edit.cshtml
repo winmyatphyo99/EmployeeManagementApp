@@ -1,0 +1,60 @@
+﻿@model EmployeeManagementApp.Models.Bank
+
+@{
+    ViewData["Title"] = "Update Bank";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-university me-2"></i> Update Bank Information
+        </h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+           
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group mb-3">
+                        <label asp-for="Code" class="form-label text-muted small fw-bold">Bank Code</label>
+                        <input asp-for="Code" class="form-control" />
+                        <span asp-validation-for="Code" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="form-label text-muted small fw-bold">Bank Name</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="AccountNo" class="form-label text-muted small fw-bold">Account Number</label>
+                        <input asp-for="AccountNo" class="form-control" />
+                        <span asp-validation-for="AccountNo" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted mt-4" />
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                    Back to List
+                </a>
+                <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                    Update Bank
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

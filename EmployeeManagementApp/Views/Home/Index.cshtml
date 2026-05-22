@@ -1,0 +1,389 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Employees Management System</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- ── Top Stat Cards ── -->
+        <div class="row">
+
+            <!-- Total Employees -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box" style="background: linear-gradient(135deg,#7c4fff,#5a30e0); color:#fff;">
+                    <div class="inner">
+                        <h3>8,643</h3>
+                        <p>Total Employees</p>
+                        <small style="opacity:0.75;">+2.5% from last week</small>
+                    </div>
+                    <div class="icon"><i class="ion ion-bag"></i></div>
+                    <a href="#" class="small-box-footer" style="background:rgba(0,0,0,0.15);">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Total Clients -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box" style="background: linear-gradient(135deg,#1fa876,#0e7a55); color:#fff;">
+                    <div class="inner">
+                        <h3>28K</h3>
+                        <p>Total Clients</p>
+                        <small style="opacity:0.75;">+5.4% from last week</small>
+                    </div>
+                    <div class="icon"><i class="ion ion-stats-bars"></i></div>
+                    <a href="#" class="small-box-footer" style="background:rgba(0,0,0,0.15);">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Leave Applications -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box" style="background: linear-gradient(135deg,#2872e8,#1557c0); color:#fff;">
+                    <div class="inner">
+                        <h3>$24.5K</h3>
+                        <p>Leave Applications</p>
+                        <small style="opacity:0.75; color:#ffb3b3;">-4.5% from last week</small>
+                    </div>
+                    <div class="icon"><i class="ion ion-person-add"></i></div>
+                    <a href="#" class="small-box-footer" style="background:rgba(0,0,0,0.15);">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Growth -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box" style="background: linear-gradient(135deg,#f07d1a,#d45e00); color:#fff;">
+                    <div class="inner">
+                        <h3>41.86%</h3>
+                        <p>Total Assets</p>
+                        <small style="opacity:0.75;">+8.4% from last week</small>
+                    </div>
+                    <div class="icon"><i class="ion ion-pie-graph"></i></div>
+                    <a href="#" class="small-box-footer" style="background:rgba(0,0,0,0.15);">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- /.row -->
+        <!-- ── Mini Metric Cards with Donut Rings ── -->
+        @* <div class="row">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-outline card-primary">
+                    <div class="card-body p-0 rounded-6 overflow-hidden">
+                        <div id="employeecomposition" style="width: 100%; height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-4">
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart1"></div>
+                </div>
+
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart2"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart3"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart4"></div>
+                </div>
+            </div>
+        </div>
+        @* end *@
+        <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-4">
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart5"></div>
+                </div>
+
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart6"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart7"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card rounded-4 overflow-hidden">
+                    <div id="employeechart8"></div>
+                </div>
+            </div>
+        </div>
+        <!-- /.row -->
+        <!-- ── Charts Row ── -->
+        <!-- /.row -->
+
+    </div>
+</section>
+<script src="~/AdminLTE/plugins/jquery/jquery.min.js"></script>
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/non-cartesian-zoom.js"></script>
+<script src="https://code.highcharts.com/modules/mouse-wheel-zoom.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="https://code.highcharts.com/themes/adaptive.js"></script>
+
+<script>
+       
+    $(document).ready(function () {
+
+        // =========================
+        // CHART 1
+        // =========================
+        Highcharts.chart('employeechart1', {
+            chart: { type: 'pie', backgroundColor: '#ffffff' },
+            title: { text: 'Employee Composition' },
+            tooltip: { valueSuffix: '%' },
+            plotOptions: {
+                pie: {
+                    allowPointSelect: true,
+                    dataLabels: [{
+                        enabled: true,
+                        distance: 20
+                    }, {
+                        enabled: true,
+                        distance: -40,
+                        format: '{point.percentage:.1f}%',
+                        style: { fontSize: '1.2em' }
+                    }]
+                }
+            },
+            series: [{
+                name: 'Percentage',
+                colorByPoint: true,
+                data: [
+                    { name: 'Male', y: 55.02 },
+                    { name: 'Female', y: 26.71, sliced: true, selected: true },
+                    { name: 'PWDS', y: 1.09 },
+                    { name: 'Christian', y: 15.5 },
+                    { name: 'Muslims', y: 1.68 }
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 2 (FIXED fontSize BUG)
+        // =========================
+        Highcharts.chart('employeechart2', {
+            chart: {
+                type: 'pie',
+                backgroundColor: '#ffffff',
+                events: {
+                    render() {
+                        const chart = this,
+                            series = chart.series[0];
+
+                        let label = chart.options.chart.custom?.label;
+
+                        if (!label) {
+                            chart.options.chart.custom = chart.options.chart.custom || {};
+                            label = chart.options.chart.custom.label =
+                                chart.renderer.label(
+                                    'Total<br/><strong>2 877 820</strong>'
+                                )
+                                .css({
+                                    textAlign: 'center'
+                                })
+                                .add();
+                        }
+
+                        const x = series.center[0] + chart.plotLeft;
+                        const y = series.center[1] + chart.plotTop;
+
+                        label.attr({ x, y });
+
+                        // ✅ FIXED LINE (NO SYNTAX ERROR)
+                        label.css({
+                            fontSize: (series.center[2] / 12) + 'px'
+                        });
+                    }
+                }
+            },
+            title: { text: 'Employees Distribution' },
+            legend: { enabled: false },
+            plotOptions: {
+                series: {
+                    dataLabels: [{
+                        enabled: true,
+                        format: '{point.name}'
+                    }, {
+                        enabled: true,
+                        format: '{point.percentage:.0f}%'
+                    }]
+                }
+            },
+            series: [{
+                name: 'Registrations',
+                innerSize: '75%',
+                colorByPoint: true,
+                data: [
+                    { name: 'Male', y: 23.9 },
+                    { name: 'Female', y: 12.6 },
+                    { name: 'PWDs', y: 37.0 },
+                    { name: 'Above 70', y: 26.4 }
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 3
+        // =========================
+        Highcharts.chart('employeechart3', {
+            chart: { type: 'pie', backgroundColor: '#ffffff' },
+            title: { text: 'Leave Applications' },
+            series: [{
+                name: 'Share',
+                innerSize: '50%',
+                data: [
+                    ['James', 73.86],
+                    ['Ian', 11.97],
+                    ['Obadiah', 5.52],
+                    ['Lenah', 2.98],
+                    ['Others', 3.77]
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 4
+        // =========================
+        Highcharts.chart('employeechart4', {
+            chart: { type: 'pie', backgroundColor: '#ffffff' },
+            title: { text: 'Employee Starts' },
+            series: [{
+                name: 'Employees',
+                data: [
+                    { name: 'Male', y: 74.77, sliced: true },
+                    { name: 'Female', y: 12.82 },
+                    { name: 'PWDs', y: 4.63 },
+                    { name: 'Other', y: 8.0 }
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 5
+        // =========================
+        Highcharts.chart('employeechart5', {
+            chart: { type: 'column', backgroundColor: '#ffffff' },
+            title: { text: 'Employees per Gender' },
+            xAxis: { type: 'category' },
+            series: [{
+                name: 'Employees',
+                data: [
+                    { name: 'Male', y: 50.06 },
+                    { name: 'Female', y: 40.84 }
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 6
+        // =========================
+        Highcharts.chart('employeechart6', {
+            chart: { type: 'pie', backgroundColor: '#ffffff' },
+            title: { text: 'Leave Applications' },
+            series: [{
+                name: 'Employees',
+                data: [
+                    { name: 'James', y: 61.04 },
+                    { name: 'Mangi', y: 9.47 },
+                    { name: 'Others', y: 29.49 }
+                ]
+            }]
+        });
+
+        // =========================
+        // CHART 7
+        // =========================
+        Highcharts.chart('employeechart7', {
+            chart: { backgroundColor: '#ffffff' },
+            title: { text: 'Employee Leave Days' },
+            xAxis: { categories: ['2010','2011','2012','2013','2014','2015'] },
+            series: [{
+                name: 'James',
+                data: [10, 20, 30, 40, 50, 60]
+            }]
+        });
+
+        // =========================
+        // CHART 8 (FIXED fontSize BUG)
+        // =========================
+        Highcharts.chart('employeechart8', {
+            chart: {
+                type: 'pie',
+                backgroundColor: '#ffffff',
+                events: {
+                    render() {
+                        const chart = this,
+                            series = chart.series[0];
+
+                        let label = chart.options.chart.custom?.label;
+
+                        if (!label) {
+                            chart.options.chart.custom = chart.options.chart.custom || {};
+                            label = chart.options.chart.custom.label =
+                                chart.renderer.label('Total<br/><strong>2 877 820</strong>')
+                                .add();
+                        }
+
+                        const x = series.center[0] + chart.plotLeft;
+                        const y = series.center[1] + chart.plotTop;
+
+                        label.attr({ x, y });
+
+                        // ✅ FIXED
+                        label.css({
+                            fontSize: (series.center[2] / 12) + 'px'
+                        });
+                    }
+                }
+            },
+            title: { text: 'Employees Distribution' },
+            series: [{
+                name: 'Registrations',
+                innerSize: '75%',
+                data: [
+                    { name: 'Male', y: 23.9 },
+                    { name: 'Female', y: 12.6 },
+                    { name: 'PWDs', y: 37.0 },
+                    { name: 'Above 70', y: 26.4 }
+                ]
+            }]
+        });
+
+    });
+</script>

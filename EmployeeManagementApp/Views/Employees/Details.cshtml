@@ -1,0 +1,192 @@
+﻿@model EmployeeManagementApp.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee File - " + Model.FullName;
+}
+
+<div class="row pt-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0" style="border-top: 3px solid #00c0ef;">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    @if (!string.IsNullOrEmpty(Model.Photo))
+                    {
+                        <img src="~/uploads/@Model.Photo" class="img-circle elevation-2 shadow" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #f8f9fa;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center rounded-circle mx-auto shadow-sm" style="width: 150px; height: 150px; border: 3px solid #dee2e6;">
+                            <i class="fa fa-user fa-5x text-muted opacity-25"></i>
+                        </div>
+                    }
+                </div>
+                <h5 class="fw-bold mb-0">@Model.FirstName @Model.LastName</h5>
+                <p class="text-muted small">@Model.Destination?.Name</p>
+                <span class="badge bg-info-light text-info border-info px-3">@Model.EmpNo</span>
+                <hr />
+                <div class="text-start small">
+                    <p class="mb-1"><strong>Email:</strong> @Model.CompanyEmail</p>
+                    <p class="mb-1"><strong>Phone:</strong> @Model.PhoneNumber</p>
+                    <p class="mb-0"><strong>Dept:</strong> @Model.Department?.Name</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="card shadow-sm border-0">
+            <div class="card-header p-2 bg-white">
+                <ul class="nav nav-pills custom-tabs" id="employeetabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-toggle="pill" href="#profile">General Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="EmployeeDocuments" asp-route-id="@Model.Id">Documents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="pill" href="#nok">Next Of Kin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="pill" href="#contract">Payroll & Tax</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="pill" href="#history">History</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+
+                    <div class="tab-pane fade show active" id="profile" role="tabpanel">
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3">Personal Information</h6>
+                        <div class="row small">
+                            <div class="col-sm-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th width="40%">Full Name:</th><td>@Model.FirstName @Model.MiddleName @Model.LastName</td></tr>
+                                    <tr><th>Birth Date:</th><td>@Model.DateOfBirth.ToString("dd-MMM-yyyy")</td></tr>
+                                    <tr><th>Gender:</th><td>@Model.Gender?.Description</td></tr>
+                                    <tr><th>Country:</th><td>@Model.Country?.Name</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-sm-6 border-start">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th width="40%">Personal Email:</th><td>@Model.EmailAddress</td></tr>
+                                    <tr><th>Physical Address:</th><td>@Model.Address</td></tr>
+                                    <tr><th>Disability:</th><td>@(Model.Disability?.Description ?? "None")</td></tr>
+                                    @if (Model.Disability?.Description != "None")
+                                    {
+                                        <tr><th>Cert No:</th><td>@Model.DisabilityCertificate</td></tr>
+                                    }
+                                </table>
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mt-4 mb-3">Employment Details</h6>
+                        <div class="row small">
+                            <div class="col-sm-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th width="40%">Joined Date:</th><td>@Model.EmploymentDate?.ToString("dd-MMM-yyyy")</td></tr>
+                                    <tr><th>Terms:</th><td>@Model.EmploymentTerms?.Description</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-sm-6 border-start">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th width="40%">Leave Balance:</th><td><span class="badge bg-success">@Model.LeaveOutstandingBalance / @Model.AllocatedLeaveDays Days</span></td></tr>
+                                    <tr><th>Passport No:</th><td>@Model.PassportNo</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="contract" role="tabpanel">
+                        <div class="row small">
+                            <div class="col-md-6">
+                                <h6 class="fw-bold text-muted">Statutory Identifiers</h6>
+                                <table class="table table-bordered bg-light">
+                                    <tr><th>KRA PIN:</th><td class="fw-bold">@Model.KRAPIN</td></tr>
+                                    <tr><th>NSSF No:</th><td>@Model.NSSFNO</td></tr>
+                                    <tr><th>NHIF No:</th><td>@Model.NHIF</td></tr>
+                                    <tr><th>Pays Tax:</th><td>@((Model.PaysTax ?? false) ? "Yes" : "No")</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="fw-bold text-muted">Bank Details</h6>
+                                <table class="table table-bordered bg-light">
+                                    <tr><th>Bank:</th><td>@Model.Bank</td></tr>
+                                    <tr><th>Account No:</th><td class="fw-bold text-primary">@Model.BankAccountNo</td></tr>
+                                    <tr><th>IBAN:</th><td>@Model.IBAN</td></tr>
+                                    <tr><th>SWIFT:</th><td>@Model.SWIFTCode</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade text-center py-5" id="nok">
+                        <i class="fa fa-users fa-3x opacity-25"></i>
+                        <p class="mt-2">No Next of Kin records found.</p>
+                    </div>
+                    <div class="tab-pane fade text-center py-5" id="history">
+                        <i class="fa fa-history fa-3x opacity-25"></i>
+                        <p class="mt-2">No employment history recorded.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-footer bg-white border-0">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-warning text-dark fw-bold shadow-sm">
+                        <i class="fa fa-arrow-left me-1"></i> Back to List
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary fw-bold shadow-sm">
+                        <i class="fa fa-edit me-1"></i> Edit Employee File
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-tabs .nav-link {
+        color: #6c757d;
+        font-weight: 600;
+        border-radius: 20px;
+        margin-right: 5px;
+        padding: 8px 20px;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+        .custom-tabs .nav-link.active {
+            background-color: #00c0ef !important;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(0, 192, 239, 0.3);
+        }
+
+        .custom-tabs .nav-link:hover:not(.active) {
+            background-color: #f8f9fa;
+            color: #00c0ef;
+        }
+
+    .img-circle {
+        border-radius: 50%;
+    }
+
+    .bg-info-light {
+        background-color: #e1f5fe;
+        border: 1px solid #b3e5fc;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Standard Tab initialization for local tabs
+            // This ignores links that have an asp-action (like Documents)
+            $('.nav-pills a[data-toggle="pill"]').on('click', function (e) {
+                $(this).tab('show');
+            });
+        });
+    </script>
+}

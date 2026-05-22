@@ -1,0 +1,90 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.LeaveType>
+
+@{
+    ViewData["Title"] = "Leave Types";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Add New Type
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fa fa-list me-2"></i> Leave Type List</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">@Html.DisplayNameFor(model => model.Code)</th>
+                        <th class="text-muted small fw-bold">@Html.DisplayNameFor(model => model.Name)</th>
+                        <th class="text-muted small fw-bold text-center">@Html.DisplayNameFor(model => model.Days)</th>
+                        <th class="text-muted small fw-bold">Created By</th>
+                        <th class="text-muted small fw-bold">Created On</th>
+                        <th class="text-muted small fw-bold">Modified On</th>
+                        <th class="text-muted small fw-bold text-center" style="width: 100px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-info-light text-info border-info px-3">@Html.DisplayFor(modelItem => item.Code)</span>
+                            </td>
+                            <td>
+                                <span class="fw-bold">@Html.DisplayFor(modelItem => item.Name)</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-secondary px-3">@Html.DisplayFor(modelItem => item.Days)</span>
+                            </td>
+                            <td class="small">
+                                @(item.CreatedBy?.FullName ?? "System")
+                            </td>
+                            <td class="small">
+                                @item.CreatedOn.ToString("dd MMM yyyy")
+                            </td>
+                            <td class="small">
+                                @item.ModifiedOn.ToString("dd MMM yyyy")
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Action
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right shadow border-0">
+                                        <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="fa fa-edit text-warning me-2"></i> Edit
+                                        </a>
+                                        <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                            <i class="fa fa-eye text-info me-2"></i> Details
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Are you sure?')">
+                                            <i class="fa fa-trash me-2"></i> Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-info-light {
+        background-color: #e1f5fe;
+        color: #01579b;
+        border: 1px solid #b3e5fc;
+    }
+
+    .table thead th {
+        vertical-align: middle;
+    }
+</style>

@@ -1,0 +1,73 @@
+﻿@model EmployeeManagementApp.Models.WorkFlowUserGroup
+
+@{
+    ViewData["Title"] = "Add WorkFlow User Group";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-layer-group me-2"></i> Add New WorkFlow User Group
+        </h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Code" class="form-label text-muted small fw-bold">Group Code</label>
+                        <input asp-for="Code" class="form-control" placeholder="e.g. WF-HR-01" />
+                        <span asp-validation-for="Code" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Description" class="form-label text-muted small fw-bold">Group Description</label>
+                        <input asp-for="Description" class="form-control" placeholder="e.g. HR Approval Level 1" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="DepartmentId" class="form-label text-muted small fw-bold">Department</label>
+                        <select asp-for="DepartmentId" class="form-control" asp-items="ViewBag.DepartmentId">
+                            <option value="">-- Select Department --</option>
+                        </select>
+                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="DocumentTypeId" class="form-label text-muted small fw-bold">Document Type</label>
+                        <select asp-for="DocumentTypeId" class="form-control" asp-items="ViewBag.DocumentTypeId">
+                            <option value="">-- Select Document Type --</option>
+                        </select>
+                        <span asp-validation-for="DocumentTypeId" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted mt-4" />
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                    Back to List
+                </a>
+                <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                    Register Group
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

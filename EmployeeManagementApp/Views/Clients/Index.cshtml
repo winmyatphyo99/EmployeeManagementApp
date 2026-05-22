@@ -1,0 +1,79 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.Client>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Add New Client
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fa fa-users me-2"></i> Client List</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">Code</th>
+                        <th class="text-muted small fw-bold">Client Name</th>
+                        <th class="text-muted small fw-bold">Contact Info</th>
+                        <th class="text-muted small fw-bold">Address</th>
+                        <th class="text-muted small fw-bold text-center">Status</th>
+                        <th class="text-muted small fw-bold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">@Html.DisplayFor(modelItem => item.Code)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <td class="small">
+                                <div><i class="fa fa-phone me-1 text-muted"></i> @item.PhoneNumber</div>
+                                <div><i class="fa fa-envelope me-1 text-muted"></i> @item.Email</div>
+                            </td>
+                            <td class="small text-truncate" style="max-width: 200px;">
+                                @item.Address
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info-light text-info border-info px-3">
+                                    @(item.Status?.Description ?? "Active")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm" title="View">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm" title="Delete">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-info-light {
+        background-color: #e1f5fe;
+        color: #01579b;
+        border: 1px solid #b3e5fc;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+</style>

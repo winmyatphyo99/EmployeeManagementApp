@@ -1,0 +1,137 @@
+﻿@model EmployeeManagementApp.ViewModels.EmployeeViewModel
+
+@{
+	ViewData["Title"] = "Employees Lists";
+}
+
+<p>
+	<a asp-action="Create" class="btn btn-primary">
+		<i class="fa fa-plus"></i> Add New Employee
+	</a>
+</p>
+<div class="card">
+	<div class="card-body">
+		<div class="col-md-12">
+			<div class="row">
+				<div class="col-md-12">
+					<form asp-action="Index" enctype="multipart/form-data" class="form-vertical">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label asp-for="EmpNo" class="form-label"></label>
+								<input asp-for="EmpNo" class="form-control" />
+							</div>
+							<div class="form-group col-md-4">
+								<label asp-for="FullName" class="form-label"></label>
+								<input asp-for="FullName" class="form-control" />
+							</div>
+						<div class="form-group col-md-4">
+								<label asp-for="PhoneNumber" class="form-label"></label>
+								<input asp-for="PhoneNumber" class="form-control" />
+						</div>
+						<div class="form-group col-md-4">
+							<label asp-for="EmailAddress" class="form-label"></label>
+							<input asp-for="EmailAddress" class="form-control" />
+						</div>
+						<div class="col-md-2">
+							<button type="submit" class="btn btn-success btn-block m-tb-10">
+								<i class="fa fa-search"></i> Search
+							</button>
+						</div>
+							<div class="col-md-2">
+								<button type="reset" class="btn btn-default btn-block m-tb-10">
+									<i class="fa fa-eraser"></i> Clear
+								</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="card">
+	<div class="card-header">
+		<h3 class="card-title">Employee Lists</h3>
+	</div>
+	<div class="card-body">
+		<table id="example1" class="table table-bordered table-striped">
+			<thead>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.EmpNo)</th>
+					<th>@Html.DisplayNameFor(model => model.FullName)</th>
+					<th>@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+					<th>@Html.DisplayNameFor(model => model.EmailAddress)</th>
+					<th>@Html.DisplayNameFor(model => model.LeaveOutstandingBalance)</th>
+					<th>@Html.DisplayNameFor(model => model.StatusId)</th>
+
+					@* <th style="width:120px;">Edit</th>
+					<th style="width:120px;">View</th> *@
+					<th style="width:120px;">Actions</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				@if (Model.Employees != null && Model.Employees.Any())
+				{
+					foreach (var item in Model.Employees)
+					{
+						<tr>
+							<td>@Html.DisplayFor(modelItem => item.EmpNo)</td>
+							<td>@Html.DisplayFor(modelItem => item.FullName)</td>
+							<td>@Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+							<td>@Html.DisplayFor(modelItem => item.EmailAddress)</td>
+							<td>@Html.DisplayFor(modelItem => item.LeaveOutstandingBalance)</td>
+							<td>
+								<span class="badge rounded-pill bg-success">
+									@Html.DisplayFor(modelItem => item.Status.Description)
+								</span>
+							</td>
+							
+							<td class="text-center">
+								<div class="dropdown">
+									<button class="btn btn-outline-secondary btn-sm dropdown-toggle shadow-sm" type="button" data-toggle="dropdown" aria-expanded="false">
+										Manage
+									</button>
+									<ul class="dropdown-menu dropdown-menu-end shadow border-0">
+										<li>
+											<a class="dropdown-item py-2" asp-action="Edit" asp-route-id="@item.Id">
+												<i class="fa fa-edit me-2 text-primary"></i> Edit Profile
+											</a>
+										</li>
+										<li>
+											<a class="dropdown-item py-2" asp-action="Details" asp-route-id="@item.Id">
+												<i class="fa fa-info-circle me-2 text-info"></i> View Details
+											</a>
+										</li>
+										<li><hr class="dropdown-divider"></li>
+										<li>
+											<a class="dropdown-item py-2 text-danger" asp-action="Delete" asp-route-id="@item.Id">
+												<i class="fa fa-trash me-2"></i> Delete
+											</a>
+										</li>
+									</ul>
+								</div>
+							</td>
+							
+						</tr>
+					}
+				}
+				else
+				{
+					<tr>
+						<td colspan="9" class="text-center">No employees found.</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+@section Scripts {
+	<script>
+		$(document).ready(function () {
+			// Re-initialize dropdowns if using custom JS,
+			// though Bootstrap 5 handles this via data-attributes
+			$('.dropdown-toggle').dropdown();
+		});
+	</script>
+}

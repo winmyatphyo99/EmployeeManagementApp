@@ -1,0 +1,92 @@
+﻿@model IEnumerable<EmployeeManagementApp.Models.CompanyInformation>
+
+@{
+    ViewData["Title"] = "Company Information";
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fa fa-plus me-1"></i> Register Company
+    </a>
+</div>
+
+<div class="card shadow-sm" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-dark mb-0"><i class="fa fa-building me-2"></i> Company Profile Registry</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="example1" class="table table-hover align-middle table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-muted small fw-bold">Company Name</th>
+                        <th class="text-muted small fw-bold">Contact Details</th>
+                        <th class="text-muted small fw-bold">Identification</th>
+                        <th class="text-muted small fw-bold">Contact Person</th>
+                        <th class="text-muted small fw-bold">Location</th>
+                        <th class="text-muted small fw-bold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                <div class="small">
+                                    <i class="fa fa-map-marker-alt text-muted me-1"></i> @item.Address
+                                </div>
+                                <div class="small text-muted">
+                                    <i class="fa fa-phone text-muted me-1"></i> @item.PhoneNo
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge border text-dark fw-normal">
+                                    PIN: @item.KRAPIN
+                                </span>
+                            </td>
+                            <td>
+                                <div class="fw-bold small">@item.ContactPerson</div>
+                            </td>
+                            <td>
+                                <div class="small">
+                                    @item.City?.Name, @item.Country?.Name
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm" title="View">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling to match your Macro Code UI */
+    .table thead th {
+        border-bottom: none !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 192, 239, 0.05);
+    }
+
+    .btn-group .btn {
+        margin: 0 2px;
+        border-radius: 4px !important;
+    }
+</style>

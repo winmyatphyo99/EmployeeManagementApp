@@ -1,0 +1,83 @@
+﻿@model EmployeeManagementApp.Models.LeavePeriod
+
+@{
+    ViewData["Title"] = "Leave Period Details";
+}
+
+<div class="card shadow-sm mt-3" style="border-top: 3px solid #00c0ef;">
+    <div class="card-header bg-white">
+        <h5 class="text-info mb-0">
+            <i class="fa fa-info-circle me-2"></i> Leave Period Details
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <tbody>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold" style="width: 20%;">Period Name</th>
+                        <td class="fw-bold">@Html.DisplayFor(model => model.Name)</td>
+                        <th class="bg-light text-muted small fw-bold" style="width: 20%;">Description</th>
+                        <td>@Html.DisplayFor(model => model.Description)</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Start Date</th>
+                        <td>@Model.StartDate.ToString("dd-MMM-yyyy")</td>
+                        <th class="bg-light text-muted small fw-bold">End Date</th>
+                        <td>@Model.EndDate.ToString("dd-MMM-yyyy")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Closed Status</th>
+                        <td>
+                            @if (Model.Closed)
+                            {
+                                <span class="badge badge-danger px-3 py-2"><i class="fa fa-lock me-1"></i> Closed</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-success px-3 py-2"><i class="fa fa-unlock me-1"></i> Open</span>
+                            }
+                        </td>
+                        <th class="bg-light text-muted small fw-bold">Locked Status</th>
+                        <td>
+                            @if (Model.Locked)
+                            {
+                                <span class="badge badge-warning px-3 py-2 text-dark"><i class="fa fa-hand-paper me-1"></i> Locked</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-info px-3 py-2"><i class="fa fa-edit me-1"></i> Editable</span>
+                            }
+                        </td>
+                    </tr>
+
+                    @* Audit Information Section *@
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Created By</th>
+                        <td>@Html.DisplayFor(model => model.CreatedBy.FullName)</td>
+                        <th class="bg-light text-muted small fw-bold">Created On</th>
+                        <td>@Model.CreatedOn.ToString("g")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light text-muted small fw-bold">Modified By</th>
+                        <td>@Html.DisplayFor(model => model.ModifiedBy.FullName)</td>
+                        <th class="bg-light text-muted small fw-bold">Modified On</th>
+                        <td>@Model.ModifiedOn.ToString("g")</td>
+                        @* <td>@(Model.ModifiedOn? Model.ModifiedOn.Value.ToString("g") : "N/A")</td> *@
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="text-muted mt-4" />
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a asp-action="Index" class="btn btn-warning px-4 fw-bold shadow-sm text-dark" style="background-color: #ffc107; border: none;">
+                Back to List
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4 fw-bold shadow-sm" style="background-color: #007bff; border: none;">
+                Edit Period
+            </a>
+        </div>
+    </div>
+</div>

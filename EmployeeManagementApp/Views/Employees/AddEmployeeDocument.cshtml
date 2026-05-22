@@ -1,0 +1,80 @@
+﻿@model EmployeeManagementApp.ViewModels.EmployeeViewModel
+
+@{
+    ViewData["Title"] = "Add New Document";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0"><i class="fa fa-file-upload me-2"></i> Upload Employee Document</h5>
+    </div>
+    <div class="card-body">
+        @* CRITICAL: Added enctype for file uploads *@
+        <form asp-action="SubmitEmployeeDocument" method="post" enctype="multipart/form-data">
+
+            @* Hidden fields to maintain context *@
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedById" />
+            <input type="hidden" asp-for="CreatedOn" />
+            <input type="hidden" asp-for="EmpNo" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                @* Document Type *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DocumentTypeId" class="form-label">Document Category</label>
+                    <select asp-for="DocumentTypeId" class="form-control" asp-items="ViewBag.DocumentTypeId">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="DocumentTypeId" class="text-danger small"></span>
+                </div>
+
+                @* Document Name *@
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label asp-for="DocumentName" class="form-label">Document Title</label>
+                        <input asp-for="DocumentName" class="form-control" placeholder="e.g. Passport, Contract" />
+                        <span asp-validation-for="DocumentName" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                @* Expiry Date *@
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label asp-for="ExpiryDate" class="form-label"></label>
+                        <input asp-for="ExpiryDate" type="date" class="form-control" />
+                        <span asp-validation-for="ExpiryDate" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                @* File Upload *@
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label for="employeeattachment" class="form-label">File Attachment (PDF, Images)</label>
+                        @* Note: 'name' must match the IFormFile parameter in your Controller action *@
+                        <input class="form-control" type="file" accept=".pdf,.png,.jpg,.jpeg" name="employeeattachment" id="employeeattachment" required />
+                        <span asp-validation-for="Attachment" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="EmployeeDocuments" asp-route-id="@Model.Id" class="btn btn-secondary shadow-sm">
+                    <i class="fa fa-times me-1"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-primary shadow-sm px-4">
+                    <i class="fa fa-upload me-1"></i> Upload Attachment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
